@@ -116,6 +116,8 @@
   .lang{margin:14px 6px 0;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
   .lang a{cursor:pointer;color:#fff;opacity:.75;padding:2px 6px;border-radius:4px}
   .lang a.on{opacity:1;background:rgba(255,255,255,.22);font-weight:bold}
+  body.alien .frame{filter:hue-rotate(80deg)}
+  body.alien .bubbles i{background:radial-gradient(circle at 30% 30%,#d9ffcf,#4dff6a55)}
 </style>
 </head>
 <body>
@@ -281,7 +283,23 @@
     document.querySelectorAll('.lang a').forEach(a=>a.classList.toggle('on',a.dataset.l===l));
     try{localStorage.setItem('r7lang',l)}catch(e){}
   }
-  document.querySelectorAll('.lang a').forEach(a=>a.onclick=()=>setLang(a.dataset.l));
+  // Easter egg: click English and Español quickly back and forth -> Alien language
+  const ALIEN='⏃⏚☊⎅⟒⎎☌⊑⟟⟊☍⌰⋔⋏⍜⌿⍾⍀⌇⏁⎍⎐⍙⌖⊬⋉';
+  function alienize(h){return h.replace(/(<[^>]*>|&[^;]+;)|([a-z])/gi,(m,tag,c)=>tag?tag:ALIEN[c.toLowerCase().charCodeAt(0)-97]);}
+  let clicks=[];
+  function tryAlien(l){
+    const now=Date.now(); clicks=clicks.filter(c=>now-c.t<2000); clicks.push({l,t:now});
+    let sw=0; for(let i=1;i<clicks.length;i++) if(clicks[i].l!==clicks[i-1].l) sw++;
+    if(sw<4) return false;
+    clicks=[];
+    document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k; if(!(k in EN)) EN[k]=e.innerHTML; e.innerHTML=alienize(EN[k]);});
+    document.title='👽 ⍀⟒⏚⟟⍀⏁⊑ 7';
+    document.querySelectorAll('.lang a').forEach(a=>a.classList.remove('on'));
+    document.body.classList.add('alien');
+    setTimeout(()=>alert('👽 ⊬⍜⎍ ⎍⋏⌰⍜☊☍⟒⎅ ⏃⌰⟟⟒⋏\n\nAlien language unlocked! / ¡Idioma alien desbloqueado!\nClick English or Español to go back.'),50);
+    return true;
+  }
+  document.querySelectorAll('.lang a').forEach(a=>a.onclick=()=>{ if(tryAlien(a.dataset.l)) return; document.body.classList.remove('alien'); setLang(a.dataset.l); });
   let saved=null; try{saved=localStorage.getItem('r7lang')}catch(e){}
   setLang(saved||((navigator.languages||[navigator.language||'en']).some(x=>/^es/i.test(x))?'es':'en'));
 </script>
