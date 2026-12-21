@@ -31,7 +31,7 @@ const items = {
   desktop: [["credits.txt", "txt", "credits.txt"]],
   iso: [["Rebirth7_x64.iso", "folder", "https://archive.org/download/rebirth-7-1.1/Rebirth7_x64.iso"]],
   language: [["LanguagePatchRebirth.exe", "folder", "../LanguagePatchRebirth.exe"]],
-  updates: [["Rebirth Update", "folder", "../clasica.html#updates"], ["R7-DEMO.rup", "folder", "../R7-DEMO.rup"]],
+  updates: [["Update Catalog", "folder", "https://kikerayo.github.io/rebirth7-updates/catalog/"], ["Rebirth Update", "folder", "../clasica.html#updates"], ["R7-DEMO.rup", "folder", "../R7-DEMO.rup"]],
   drivers: [["R7-Drivers-Red.rup", "folder", "https://archive.org/download/rebirth-7-network-drivers/R7-Drivers-Red.rup"]],
   documents: [["Installation Guide", "documents", "../clasica.html#downloads"], ["credits.txt", "txt", "credits.txt"]],
   pictures: [
@@ -45,7 +45,7 @@ const items = {
   videos: [["Rebirth 7 Commercial", "videos", "https://www.youtube.com/watch?v=YsRsLOMyjPA"]],
   homegroup: [["Project Credits", "txt", "credits.txt"]],
   data: [["Update Packages", "folder", "#updates"], ["Project Screenshots", "pictures", "#pictures"]],
-  network: [["Rebirth 7 Classic Site", "../favicon-192.png", "../clasica.html"]],
+  network: [["Rebirth 7 Classic Site", "../favicon-192.png", "../clasica.html"], ["Update Catalog", "folder", "https://kikerayo.github.io/rebirth7-updates/catalog/"]],
 };
 
 const nav = document.querySelector("#navigation-pane");
