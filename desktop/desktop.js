@@ -1,23 +1,27 @@
 const groups = [
-  ["Favoritos", "favorites", "#favorites", [
-    ["Escritorio", "desktop", "#desktop"],
-    ["Descargas", "downloads", "#downloads", [
+  ["Favorites", "favorites", "#favorites", [
+    ["Desktop", "desktop", "#desktop"],
+    ["Downloads", "downloads", "#downloads", [
       ["Rebirth 7 1.1", "folder", "#iso"],
       ["Parches de idioma", "folder", "#language"],
       ["Rebirth Update", "folder", "#updates"],
       ["Controladores de red", "folder", "#drivers"],
     ]],
   ]],
-  ["Bibliotecas", "libraries", "#libraries", [
-    ["Documentos", "documents", "#documents"],
-    ["Imágenes", "pictures", "#pictures"],
+  ["Libraries", "libraries", "#libraries", [
+    ["Documents", "documents", "#documents"],
+    ["Music", "music", "#music"],
+    ["Pictures", "pictures", "#pictures"],
+    ["Videos", "videos", "#videos"],
   ]],
-  ["Equipo", "computer", "#computer", [
-    ["Rebirth 7", "folder", "#rebirth", [
+  ["HomeGroup", "homegroup", "#homegroup"],
+  ["Computer", "computer", "#computer", [
+    ["Windows (C:)", "windrive", "#rebirth", [
       ["Quick Things", "folder", "#programs"],
     ]],
+    ["Data (E:)", "fixeddrive", "#data"],
   ]],
-  ["Red", "network", "#network"],
+  ["Network", "network", "#network"],
 ];
 
 const items = {
@@ -34,6 +38,10 @@ const items = {
     ["Instalador", "../shot-setup.jpg", "../shot-setup.jpg"],
   ],
   programs: [["Catálogo de Quick Things", "folder", "../#apps"]],
+  music: [],
+  videos: [["Rebirth 7 · Anuncio", "videos", "https://www.youtube.com/watch?v=PpxvKXC_aSY"]],
+  homegroup: [["Créditos del proyecto", "txt", "credits.txt"]],
+  data: [["Paquetes de actualización", "folder", "#updates"], ["Capturas del proyecto", "pictures", "#pictures"]],
   network: [["Sitio de Rebirth 7", "../favicon-192.png", "../"]],
 };
 
@@ -59,7 +67,7 @@ function image(path) {
 function treeItem([label, icon, href, children]) {
   const details = element("details", children ? "" : "leaf");
   details.dataset.route = href;
-  details.open = Boolean(children);
+  details.open = Boolean(children) && ["#favorites", "#libraries", "#computer"].includes(href);
   const summary = element("summary");
   const pad = element("a");
   pad.href = href;

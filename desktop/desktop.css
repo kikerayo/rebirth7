@@ -304,6 +304,7 @@ html, body { background: #fff; color: #000; }
 :focus-visible { outline: 1px dotted #275987; outline-offset: 1px; }
 #navigation-pane { isolation: isolate; }
 #navigation-pane img { width: 16px; height: 16px; vertical-align: top; }
+#navigation-pane details:not(.leaf) > summary > div > a > img { position: relative; top: 1px; }
 #navigation-pane details > summary > div > .bullet { height: 17px; vertical-align: top; }
 #command-bar > #menu-toggle:hover { cursor: pointer; }
 #command-bar > #menu-toggle { display: none; }
