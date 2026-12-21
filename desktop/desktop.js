@@ -6,9 +6,9 @@ const groups = [
     ["Desktop", "desktop", "#desktop"],
     ["Downloads", "downloads", "#downloads", [
       ["Rebirth 7 1.1", "folder", "#iso"],
-      ["Parches de idioma", "folder", "#language"],
+      ["Language Patches", "folder", "#language"],
       ["Rebirth Update", "folder", "#updates"],
-      ["Controladores de red", "folder", "#drivers"],
+      ["Network Drivers", "folder", "#drivers"],
     ]],
   ]],
   ["Libraries", "libraries", "#libraries", [
@@ -33,19 +33,19 @@ const items = {
   language: [["LanguagePatchRebirth.exe", "folder", "../LanguagePatchRebirth.exe"]],
   updates: [["Rebirth Update", "folder", "../clasica.html#updates"], ["R7-DEMO.rup", "folder", "../R7-DEMO.rup"]],
   drivers: [["R7-Drivers-Red.rup", "folder", "https://archive.org/download/rebirth-7-network-drivers/R7-Drivers-Red.rup"]],
-  documents: [["Guía de instalación", "documents", "../clasica.html#downloads"], ["credits.txt", "txt", "credits.txt"]],
+  documents: [["Installation Guide", "documents", "../clasica.html#downloads"], ["credits.txt", "txt", "credits.txt"]],
   pictures: [
-    ["Escritorio", "../shot-desktop.jpg", "../shot-desktop.jpg"],
-    ["Bienvenida", "../shot-welcome.jpg", "../shot-welcome.jpg"],
-    ["Aplicaciones", "../shot-apps.jpg", "../shot-apps.jpg"],
-    ["Instalador", "../shot-setup.jpg", "../shot-setup.jpg"],
+    ["Desktop", "../shot-desktop.jpg", "../shot-desktop.jpg"],
+    ["Welcome", "../shot-welcome.jpg", "../shot-welcome.jpg"],
+    ["Applications", "../shot-apps.jpg", "../shot-apps.jpg"],
+    ["Setup", "../shot-setup.jpg", "../shot-setup.jpg"],
   ],
-  programs: [["Catálogo de Quick Things", "folder", "../clasica.html#apps"]],
+  programs: [["Quick Things Catalog", "folder", "../clasica.html#apps"]],
   music: [],
-  videos: [["Rebirth 7 · Anuncio", "videos", "https://www.youtube.com/watch?v=PpxvKXC_aSY"]],
-  homegroup: [["Créditos del proyecto", "txt", "credits.txt"]],
-  data: [["Paquetes de actualización", "folder", "#updates"], ["Capturas del proyecto", "pictures", "#pictures"]],
-  network: [["Página clásica de Rebirth 7", "../favicon-192.png", "../clasica.html"]],
+  videos: [["Rebirth 7 Commercial", "videos", "https://www.youtube.com/watch?v=YsRsLOMyjPA"]],
+  homegroup: [["Project Credits", "txt", "credits.txt"]],
+  data: [["Update Packages", "folder", "#updates"], ["Project Screenshots", "pictures", "#pictures"]],
+  network: [["Rebirth 7 Classic Site", "../favicon-192.png", "../clasica.html"]],
 };
 
 const nav = document.querySelector("#navigation-pane");

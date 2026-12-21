@@ -1,6 +1,40 @@
 const classicLink = document.querySelector(".classic-link");
 window.addEventListener("pagehide", () => document.querySelector(".cloth-transition")?.remove());
 
+function playTear() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    const audio = new Audio();
+    const duration = 0.72;
+    const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate);
+    const samples = buffer.getChannelData(0);
+    let previous = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / audio.sampleRate;
+      const noise = Math.random() * 2 - 1;
+      const fibers = Math.pow(0.5 + 0.5 * Math.sin(t * (134 + t * 70)), 4);
+      const snap = 0.36 * Math.exp(-Math.pow((t - 0.063) / 0.014, 2));
+      const envelope = Math.min(t * 140, 1) * Math.pow(1 - t / duration, 1.6);
+      samples[i] = (noise - previous * 0.44) * (snap + envelope * (0.09 + fibers * 0.25));
+      previous = noise;
+    }
+    const source = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(2350, audio.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(670, audio.currentTime + duration);
+    filter.Q.value = 0.7;
+    source.buffer = buffer;
+    source.connect(filter);
+    filter.connect(audio.destination);
+    source.onended = () => { audio.close().catch(() => {}); };
+    audio.resume().then(() => source.start()).catch(() => audio.close().catch(() => {}));
+  } catch {
+    // Audio is optional when the browser or device cannot play it.
+  }
+}
+
 classicLink.addEventListener("click", event => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
       matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -10,6 +44,7 @@ classicLink.addEventListener("click", event => {
   event.preventDefault();
   if (document.querySelector(".cloth-transition")) return;
   const destination = classicLink.href;
+  playTear();
   canvas.className = "cloth-transition";
   canvas.setAttribute("aria-hidden", "true");
   document.body.append(canvas);

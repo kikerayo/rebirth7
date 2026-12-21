@@ -1,11 +1,11 @@
 Rebirth 7
 
-Oliver — creador de Rebirth 7.
-Classic 7 Team — creadores de la base Classic 7.
+Oliver — creator of Rebirth 7.
+Classic 7 Team — creators of the Classic 7 base.
 
-Explorador web basado en Winqualia Mirrors de Equipable.
-Diseño y recursos de la interfaz adaptados con permiso.
-Referencia: https://mirrors.equipable.org/Favorites/Desktop/
+The web explorer is based on Equipable's Winqualia Mirrors.
+Interface design and assets adapted with permission.
+Reference: https://mirrors.equipable.org/Favorites/Desktop/
 
-Créditos completos de Rebirth 7:
+Full Rebirth 7 credits:
 https://kikerayo.github.io/rebirth7/clasica.html#credits
