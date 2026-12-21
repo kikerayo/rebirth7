@@ -1,3 +1,6 @@
+const desktopBase = new URL(".", document.currentScript.src);
+const assetUrl = path => new URL(path, desktopBase).href;
+const resolveLink = href => href.startsWith("#") ? href : assetUrl(href);
 const groups = [
   ["Favorites", "favorites", "#favorites", [
     ["Desktop", "desktop", "#desktop"],
@@ -28,21 +31,21 @@ const items = {
   desktop: [["credits.txt", "txt", "credits.txt"]],
   iso: [["Rebirth7_x64.iso", "folder", "https://archive.org/download/rebirth-7-1.1/Rebirth7_x64.iso"]],
   language: [["LanguagePatchRebirth.exe", "folder", "../LanguagePatchRebirth.exe"]],
-  updates: [["Rebirth Update", "folder", "../#updates"], ["R7-DEMO.rup", "folder", "../R7-DEMO.rup"]],
+  updates: [["Rebirth Update", "folder", "../clasica.html#updates"], ["R7-DEMO.rup", "folder", "../R7-DEMO.rup"]],
   drivers: [["R7-Drivers-Red.rup", "folder", "https://archive.org/download/rebirth-7-network-drivers/R7-Drivers-Red.rup"]],
-  documents: [["Guía de instalación", "documents", "../#downloads"], ["credits.txt", "txt", "credits.txt"]],
+  documents: [["Guía de instalación", "documents", "../clasica.html#downloads"], ["credits.txt", "txt", "credits.txt"]],
   pictures: [
     ["Escritorio", "../shot-desktop.jpg", "../shot-desktop.jpg"],
     ["Bienvenida", "../shot-welcome.jpg", "../shot-welcome.jpg"],
     ["Aplicaciones", "../shot-apps.jpg", "../shot-apps.jpg"],
     ["Instalador", "../shot-setup.jpg", "../shot-setup.jpg"],
   ],
-  programs: [["Catálogo de Quick Things", "folder", "../#apps"]],
+  programs: [["Catálogo de Quick Things", "folder", "../clasica.html#apps"]],
   music: [],
   videos: [["Rebirth 7 · Anuncio", "videos", "https://www.youtube.com/watch?v=PpxvKXC_aSY"]],
   homegroup: [["Créditos del proyecto", "txt", "credits.txt"]],
   data: [["Paquetes de actualización", "folder", "#updates"], ["Capturas del proyecto", "pictures", "#pictures"]],
-  network: [["Sitio de Rebirth 7", "../favicon-192.png", "../"]],
+  network: [["Página clásica de Rebirth 7", "../favicon-192.png", "../clasica.html"]],
 };
 
 const nav = document.querySelector("#navigation-pane");
@@ -60,7 +63,7 @@ function element(tag, className) {
 function image(path) {
   const img = element("img");
   img.alt = "";
-  img.src = path;
+  img.src = assetUrl(path);
   return img;
 }
 
@@ -75,7 +78,7 @@ function treeItem([label, icon, href, children]) {
   pad.setAttribute("aria-hidden", "true");
   const row = element("div");
   const link = element("a");
-  link.href = href;
+  link.href = resolveLink(href);
   const name = element("span", "name");
   name.textContent = label;
   link.append(image("assets/icons/16x16/" + icon + ".png"), name);
@@ -94,7 +97,7 @@ function treeItem([label, icon, href, children]) {
 
 function fileItem([label, icon, href]) {
   const link = element("a");
-  link.href = href;
+  link.href = resolveLink(href);
   const item = element("div", "item-container");
   const visual = element("div", "icon");
   const crop = element("div", "iconCrop");

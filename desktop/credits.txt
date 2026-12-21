@@ -8,4 +8,4 @@ Diseño y recursos de la interfaz adaptados con permiso.
 Referencia: https://mirrors.equipable.org/Favorites/Desktop/
 
 Créditos completos de Rebirth 7:
-https://kikerayo.github.io/rebirth7/#credits
+https://kikerayo.github.io/rebirth7/clasica.html#credits
