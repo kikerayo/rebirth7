@@ -28,6 +28,11 @@ main{max-width:960px;margin:auto;padding:0 16px 30px}
 code{background:#eef3fa;padding:1px 4px;border-radius:2px}
 ul{padding-left:18px;line-height:1.6}
 .note{color:dimgray;font-size:11px;border-top:1px solid #e3e3e3;margin-top:30px;padding-top:10px}
+.form{border:1px solid #d5e3f1;border-radius:4px;padding:14px 16px;background:linear-gradient(#fff,#f4f9fe);max-width:420px}
+.form label{display:block;margin:10px 0 3px}.form input{width:100%;box-sizing:border-box;padding:5px 6px;border:1px solid #9bb7d6;border-radius:3px;font:inherit}
+.form .row{display:flex;align-items:center}.form .row em{font-style:normal;color:#555;margin-left:6px}
+.form button{margin-top:14px;padding:5px 20px;font:inherit;border:1px solid #6a3fa0;border-radius:3px;background:linear-gradient(#a77fd6,#6a3fa0);color:#fff;cursor:pointer}
+.msg{margin-top:10px}.msg.ok{color:#1a7f37}.msg.err{color:#b00020}.forms{display:flex;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -48,10 +53,31 @@ ul{padding-left:18px;line-height:1.6}
     <div class="card"><span class="n">1</span><b data-es="Instala Messenger 2009" data-en="Install Messenger 2009">Instala Messenger 2009</b><p data-es="El instalador original de Microsoft (14.0.8117), firmado. Microsoft ya no lo ofrece: enlazamos copias públicas del Internet Archive." data-en="The original Microsoft installer (14.0.8117), signed. Microsoft no longer offers it: we link public Internet Archive copies.">El instalador original de Microsoft (14.0.8117), firmado. Microsoft ya no lo ofrece: enlazamos copias públicas del Internet Archive.</p><a class="btn g" href="https://archive.org/download/wlm-2009/WLM2009.exe">Español</a><a class="btn g" href="https://archive.org/download/wlsetup-2009/wlsetup-all-14.exe">English</a></div>
     <div class="card"><span class="n">2</span><b data-es="Instala R7-0044" data-en="Install R7-0044">Instala R7-0044</b><p data-es="Desde Rebirth Update. Añade Windows Live Messenger Rebirthed al menú Inicio." data-en="From Rebirth Update. It adds Windows Live Messenger Rebirthed to the Start menu.">Desde Rebirth Update. Añade Windows Live Messenger Rebirthed al menú Inicio.</p></div>
     <div class="card"><span class="n">3</span><b data-es="Pulsa Parchear" data-en="Click Patch">Pulsa Parchear</b><p data-es="Abre Messenger Rebirthed y pulsa Parchear. Deshacer parche lo deja todo como estaba." data-en="Open Messenger Rebirthed and click Patch. Undo patch puts everything back.">Abre Messenger Rebirthed y pulsa Parchear. Deshacer parche lo deja todo como estaba.</p></div>
-    <div class="card"><span class="n">4</span><b data-es="Crea tu Rebirth Live ID" data-en="Create your Rebirth Live ID">Crea tu Rebirth Live ID</b><p data-es="Con el enlace de la ventana: tunombre@rebirth7.live. Usa una contraseña nueva, nunca la de otra cuenta." data-en="Use the link in the window: yourname@rebirth7.live. Use a new password, never one from another account.">Con el enlace de la ventana: tunombre@rebirth7.live. Usa una contraseña nueva, nunca la de otra cuenta.</p></div>
+    <div class="card"><span class="n">4</span><b data-es="Crea tu Rebirth Live ID" data-en="Create your Rebirth Live ID">Crea tu Rebirth Live ID</b><p data-es="Aquí mismo, más abajo: tunombre@rebirth7.live. Luego entra con ese ID en Messenger." data-en="Right here, below: yourname@rebirth7.live. Then sign in to Messenger with that ID.">Aquí mismo, más abajo: tunombre@rebirth7.live. Luego entra con ese ID en Messenger.</p><a class="btn g" href="#signup" data-es="Crear cuenta" data-en="Sign up">Crear cuenta</a></div>
   </div>
 
   <p class="note" style="margin-top:12px;border:0">SHA-1 — Español: <code>19d78e3163c4ca354ca6a9806c818abffbc880c3</code> · English: <code>755024fa37c0b30a0e171edee7a0f99ee29c0ae8</code>. <span data-es="Comprueba que la firma digital sea de Microsoft Corporation antes de instalar." data-en="Check the digital signature says Microsoft Corporation before installing.">Comprueba que la firma digital sea de Microsoft Corporation antes de instalar.</span></p>
+
+  <h2 id="signup" data-es="Crea tu Rebirth Live ID" data-en="Create your Rebirth Live ID">Crea tu Rebirth Live ID</h2>
+  <div class="forms">
+  <form class="form" id="fReg" onsubmit="return send(this,'register')">
+    <label data-es="Nombre" data-en="Name">Nombre</label><div class="row"><input name="name" maxlength="24" required pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,23}"><em>@rebirth7.live</em></div>
+    <label data-es="Nombre para mostrar" data-en="Display name">Nombre para mostrar</label><input name="nick" maxlength="48">
+    <label data-es="Contraseña (8 o más)" data-en="Password (8 or more)">Contraseña (8 o más)</label><input name="pw" type="password" minlength="8" maxlength="64" required autocomplete="new-password">
+    <label data-es="Repítela" data-en="Repeat it">Repítela</label><input name="pw2" type="password" minlength="8" maxlength="64" required autocomplete="new-password">
+    <button type="submit" data-es="Registrarse" data-en="Sign up">Registrarse</button>
+    <div class="msg"></div>
+  </form>
+  <form class="form" id="fPw" onsubmit="return send(this,'password')">
+    <b data-es="Cambiar contraseña" data-en="Change password">Cambiar contraseña</b>
+    <label>Rebirth Live ID</label><input name="email" maxlength="64" required autocomplete="username">
+    <label data-es="Contraseña actual" data-en="Current password">Contraseña actual</label><input name="old" type="password" maxlength="64" required autocomplete="current-password">
+    <label data-es="Nueva contraseña (8 o más)" data-en="New password (8 or more)">Nueva contraseña (8 o más)</label><input name="pw" type="password" minlength="8" maxlength="64" required autocomplete="new-password">
+    <button type="submit" data-es="Cambiar" data-en="Change">Cambiar</button>
+    <div class="msg"></div>
+  </form>
+  </div>
+  <p class="note" style="border:0;margin-top:8px" data-es="No hace falta correo real. Usa una contraseña nueva, nunca la de otra cuenta. Máximo 5 registros por hora desde la misma conexión." data-en="No real e-mail needed. Use a new password, never one from another account. Up to 5 sign-ups per hour from the same connection.">No hace falta correo real. Usa una contraseña nueva, nunca la de otra cuenta. Máximo 5 registros por hora desde la misma conexión.</p>
 
   <h2 data-es="Habla con el Bot de Rebirth" data-en="Talk to the Rebirth Bot">Habla con el Bot de Rebirth</h2>
   <div class="bot"><img src="live-buddy.png" alt="">
@@ -77,6 +103,16 @@ ul{padding-left:18px;line-height:1.6}
 </main>
 <script>
 var lang='es';
+var API='https://ivswjmhzkcmlkhjcvzya.supabase.co/functions/v1/rebirth-live/';
+function send(f,kind){var m=f.querySelector('.msg'),d={};[].forEach.call(f.elements,function(e){if(e.name)d[e.name]=e.value});
+ if(kind=='register'&&d.pw!==d.pw2){m.className='msg err';m.textContent=lang=='es'?'Las contraseñas no coinciden':'The passwords are different';return false}
+ var b=f.querySelector('button');b.disabled=true;m.className='msg';m.textContent='...';
+ fetch(API+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+  var t=j.message||'';if(t.indexOf(' / ')>0)t=t.split(' / ')[lang=='es'?1:0]||t;
+  if(j.ok&&kind=='register')t=(lang=='es'?'¡Listo! Tu Rebirth Live ID: ':'Done! Your Rebirth Live ID: ')+j.message;
+  if(j.ok&&kind=='password')t=lang=='es'?'Contraseña cambiada':'Password changed';
+  m.className='msg '+(j.ok?'ok':'err');m.textContent=t;if(j.ok)f.reset()}).catch(function(){m.className='msg err';m.textContent=lang=='es'?'No se pudo conectar. Prueba más tarde.':'Could not connect. Try later.'}).then(function(){b.disabled=false});
+ return false}
 function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-'+l+']').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});document.getElementById('lang').textContent=l=='es'?'English':'Español';try{localStorage.rblang=l}catch(e){}}
 try{if(localStorage.rblang)setLang(localStorage.rblang);else if(!/^es/i.test(navigator.language))setLang('en')}catch(e){}
 </script>
