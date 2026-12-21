@@ -4,48 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escritorio · Rebirth 7</title>
-<link rel="icon" href="../favicon-32.png">
-<link rel="stylesheet" href="desktop.css?v=explorer">
-<script src="desktop.js?v=explorer" defer></script>
+<link rel="icon" href="assets/icons/16x16/desktop.png">
+<link rel="stylesheet" href="desktop.css?v=winqualia">
+<script src="desktop.js?v=winqualia" defer></script>
 </head>
 <body>
-<main class="explorer">
-  <header class="command-bar">
-    <details class="menu"><summary>Menú</summary><div><a href="../">Sitio de Rebirth 7</a><button id="toggle-view" type="button">Iconos pequeños</button></div></details>
-    <button id="back" type="button" title="Atrás" aria-label="Atrás">‹</button>
-    <nav class="breadcrumbs" aria-label="Ruta"><a href="#desktop">Rebirth 7</a><span aria-hidden="true">›</span><span id="location">Escritorio</span></nav>
-    <input id="search" type="search" placeholder="Buscar en Escritorio" aria-label="Buscar archivos y accesos">
-  </header>
-  <div class="workspace">
-    <nav class="tree" aria-label="Árbol de carpetas">
-      <details open>
-        <summary><i class="icon star" aria-hidden="true"></i>Favoritos</summary>
-        <a href="#desktop" data-folder="desktop" aria-current="page"><i class="icon monitor" aria-hidden="true"></i>Escritorio</a>
-        <details open>
-          <summary><i class="icon folder" aria-hidden="true"></i>Descargas</summary>
-          <a href="#downloads" data-folder="downloads"><i class="icon disc" aria-hidden="true"></i>ISO y parches</a>
-          <a href="#updates" data-folder="updates"><i class="icon file" aria-hidden="true"></i>Actualizaciones</a>
-        </details>
-      </details>
-      <details open>
-        <summary><i class="icon folder" aria-hidden="true"></i>Bibliotecas</summary>
-        <a href="#pictures" data-folder="pictures"><i class="icon picture" aria-hidden="true"></i>Imágenes</a>
-        <a href="#programs" data-folder="programs"><i class="icon apps" aria-hidden="true"></i>Programas</a>
-      </details>
-      <details open>
-        <summary><i class="icon monitor" aria-hidden="true"></i>Rebirth 7</summary>
-        <a href="../"><img src="../favicon-32.png" alt="">Sitio del proyecto</a>
-        <a href="../#credits"><i class="icon file" aria-hidden="true"></i>Créditos</a>
-      </details>
-    </nav>
-    <section class="contents" aria-label="Contenido de la carpeta">
-      <h1 class="visually-hidden" id="folder-name">Escritorio</h1>
-      <ul id="files" class="files"></ul>
-      <p id="empty" hidden>No hay elementos que coincidan con la búsqueda.</p>
-      <noscript><a href="../#downloads">Abrir las descargas de Rebirth 7</a></noscript>
-    </section>
+<div id="command-bar"><a id="menu-toggle" href="#menu" aria-controls="left-container" aria-expanded="false">Menú</a></div>
+<div id="vertical-pane-content">
+  <div id="left-container">
+    <nav id="navigation-pane" aria-label="Árbol de carpetas" tabindex="0"></nav>
   </div>
-  <footer class="details-pane"><i id="detail-icon" class="icon monitor" aria-hidden="true"></i><div><strong id="detail-name">Escritorio</strong><div id="status" role="status"></div></div></footer>
-</main>
+  <main id="contents-pane" tabindex="0" class="content-pane" type="folder" aria-label="Escritorio">
+    <noscript><a href="credits.txt">credits.txt</a> · <a href="../#downloads">Descargas</a></noscript>
+  </main>
+</div>
+<div id="details-pane"></div>
 </body>
 </html>

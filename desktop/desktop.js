@@ -1,104 +1,135 @@
-const folders = {
-  desktop: ["Escritorio", "monitor", [
-    ["Rebirth 7", "../", "../favicon-192.png"],
-    ["Descargas", "#downloads", "folder"],
-    ["Quick Things", "#programs", "apps"],
-    ["Rebirth Update", "#updates", "folder"],
-    ["Imágenes", "#pictures", "picture"],
-    ["Créditos", "../#credits", "file"],
+const groups = [
+  ["Favoritos", "favorites", "#favorites", [
+    ["Escritorio", "desktop", "#desktop"],
+    ["Descargas", "downloads", "#downloads", [
+      ["Rebirth 7 1.1", "folder", "#iso"],
+      ["Parches de idioma", "folder", "#language"],
+      ["Rebirth Update", "folder", "#updates"],
+      ["Controladores de red", "folder", "#drivers"],
+    ]],
   ]],
-  downloads: ["ISO y parches", "disc", [
-    ["Rebirth7_x64.iso", "https://archive.org/download/rebirth-7-1.1/Rebirth7_x64.iso", "disc"],
-    ["LanguagePatchRebirth.exe", "../LanguagePatchRebirth.exe", "file", "Parche de español experimental"],
-    ["Instrucciones de instalación", "../#downloads", "file"],
+  ["Bibliotecas", "libraries", "#libraries", [
+    ["Documentos", "documents", "#documents"],
+    ["Imágenes", "pictures", "#pictures"],
   ]],
-  updates: ["Actualizaciones", "folder", [
-    ["Rebirth Update", "../#updates", "../favicon-192.png"],
-    ["R7-DEMO.rup", "../R7-DEMO.rup", "file"],
-    ["R7-Drivers-Red.rup", "https://archive.org/download/rebirth-7-network-drivers/R7-Drivers-Red.rup", "file"],
+  ["Equipo", "computer", "#computer", [
+    ["Rebirth 7", "folder", "#rebirth", [
+      ["Quick Things", "folder", "#programs"],
+    ]],
   ]],
-  pictures: ["Imágenes", "picture", [
+  ["Red", "network", "#network"],
+];
+
+const items = {
+  desktop: [["credits.txt", "txt", "credits.txt"]],
+  iso: [["Rebirth7_x64.iso", "folder", "https://archive.org/download/rebirth-7-1.1/Rebirth7_x64.iso"]],
+  language: [["LanguagePatchRebirth.exe", "folder", "../LanguagePatchRebirth.exe"]],
+  updates: [["Rebirth Update", "folder", "../#updates"], ["R7-DEMO.rup", "folder", "../R7-DEMO.rup"]],
+  drivers: [["R7-Drivers-Red.rup", "folder", "https://archive.org/download/rebirth-7-network-drivers/R7-Drivers-Red.rup"]],
+  documents: [["Guía de instalación", "documents", "../#downloads"], ["credits.txt", "txt", "credits.txt"]],
+  pictures: [
     ["Escritorio", "../shot-desktop.jpg", "../shot-desktop.jpg"],
     ["Bienvenida", "../shot-welcome.jpg", "../shot-welcome.jpg"],
     ["Aplicaciones", "../shot-apps.jpg", "../shot-apps.jpg"],
     ["Instalador", "../shot-setup.jpg", "../shot-setup.jpg"],
-  ]],
-  programs: ["Programas", "apps", [
-    ["Catálogo de Quick Things", "../#apps", "apps"],
-  ]],
+  ],
+  programs: [["Catálogo de Quick Things", "folder", "../#apps"]],
+  network: [["Sitio de Rebirth 7", "../favicon-192.png", "../"]],
 };
 
-const search = document.querySelector("#search");
-const files = document.querySelector("#files");
-const back = document.querySelector("#back");
-const view = document.querySelector("#toggle-view");
-const normalize = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-let current = "desktop";
+const nav = document.querySelector("#navigation-pane");
+const pane = document.querySelector("#contents-pane");
+const mobile = document.querySelector("#left-container");
+const menu = document.querySelector("#menu-toggle");
+const folderNames = new Map();
 
-function icon(style) {
-  if (style.startsWith("../")) {
-    const image = document.createElement("img");
-    image.src = style;
-    image.alt = "";
-    if (style.endsWith(".jpg")) image.className = "photo";
-    return image;
-  }
-  const shape = document.createElement("i");
-  shape.className = "icon " + style;
-  shape.setAttribute("aria-hidden", "true");
-  return shape;
+function element(tag, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  return node;
 }
 
-function render() {
-  const [name, style, entries] = folders[current];
-  const query = normalize(search.value.trim());
-  const matching = entries.filter(([label, , , hint]) => normalize(label + " " + (hint || "")).includes(query));
-  files.replaceChildren();
-  for (const [label, href, image, hint] of matching) {
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = href;
-    if (hint) link.title = hint;
-    const art = document.createElement("span");
-    art.className = "art";
-    art.append(icon(image));
-    const text = document.createElement("span");
-    text.textContent = label;
-    link.append(art, text);
-    item.append(link);
-    files.append(item);
-  }
-  document.querySelector("#empty").hidden = matching.length > 0;
-  document.querySelector("#status").textContent = matching.length + (matching.length === 1 ? " elemento" : " elementos");
-  document.querySelector("#detail-name").textContent = name;
-  document.querySelector("#detail-icon").className = "icon " + style;
+function image(path) {
+  const img = element("img");
+  img.alt = "";
+  img.src = path;
+  return img;
 }
 
-function openFolder() {
-  const hash = location.hash.slice(1);
-  current = Object.hasOwn(folders, hash) ? hash : "desktop";
-  const name = folders[current][0];
-  search.value = "";
-  search.placeholder = "Buscar en " + name;
-  document.title = name + " · Rebirth 7";
-  document.querySelector("#folder-name").textContent = name;
-  document.querySelector("#location").textContent = name;
-  back.disabled = current === "desktop";
-  for (const link of document.querySelectorAll("[data-folder]")) {
-    if (link.dataset.folder === current) {
-      link.setAttribute("aria-current", "page");
-      for (let parent = link.parentElement; parent && parent.matches("details"); parent = parent.parentElement) parent.open = true;
-    } else link.removeAttribute("aria-current");
+function treeItem([label, icon, href, children]) {
+  const details = element("details", children ? "" : "leaf");
+  details.dataset.route = href;
+  details.open = Boolean(children);
+  const summary = element("summary");
+  const pad = element("a");
+  pad.href = href;
+  pad.tabIndex = -1;
+  pad.setAttribute("aria-hidden", "true");
+  const row = element("div");
+  const link = element("a");
+  link.href = href;
+  const name = element("span", "name");
+  name.textContent = label;
+  link.append(image("assets/icons/16x16/" + icon + ".png"), name);
+  row.append(element("span", "bullet"), link);
+  summary.append(pad, row);
+  details.append(summary);
+  folderNames.set(href, label);
+  if (children) {
+    items[href.slice(1)] = children.map(([title, style, route]) => [
+      title, style === "libraries" ? "folder" : style, route,
+    ]);
+    details.append(...children.map(treeItem));
   }
-  render();
+  return details;
 }
 
-view.addEventListener("click", () => {
-  const compact = files.classList.toggle("compact");
-  view.textContent = compact ? "Iconos grandes" : "Iconos pequeños";
-  view.closest("details").open = false;
+function fileItem([label, icon, href]) {
+  const link = element("a");
+  link.href = href;
+  const item = element("div", "item-container");
+  const visual = element("div", "icon");
+  const crop = element("div", "iconCrop");
+  const name = element("div", "name");
+  name.textContent = label;
+  const asset = icon.startsWith("../") ? icon : "assets/icons/full/" + icon + ".png";
+  crop.append(image(asset));
+  visual.append(crop);
+  item.append(visual, name);
+  link.append(item);
+  return link;
+}
+
+function currentFolder() {
+  const route = folderNames.has(location.hash) ? location.hash : "#desktop";
+  const label = folderNames.get(route);
+  const nodes = [...nav.querySelectorAll("details")];
+  for (const node of nodes) {
+    const active = node.dataset.route === route;
+    node.classList.toggle("active", active);
+    const link = node.querySelector("summary > div > a");
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+    if (active) {
+      let parent = node.parentElement;
+      while (parent && parent.tagName === "DETAILS") { parent.open = true; parent = parent.parentElement; }
+    }
+  }
+  pane.setAttribute("aria-label", label);
+  pane.replaceChildren(...items[route.slice(1)].map(fileItem));
+  document.title = label + " · Rebirth 7";
+  mobile.classList.remove("reveal");
+  menu.setAttribute("aria-expanded", "false");
+}
+
+nav.append(...groups.map(treeItem));
+nav.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (link && link.hash === location.hash) currentFolder();
 });
-back.addEventListener("click", () => { location.hash = "desktop"; });
-search.addEventListener("input", render);
-window.addEventListener("hashchange", openFolder);
-openFolder();
+menu.addEventListener("click", event => {
+  event.preventDefault();
+  menu.setAttribute("aria-expanded", String(mobile.classList.toggle("reveal")));
+});
+window.addEventListener("hashchange", currentFolder);
+currentFolder();
