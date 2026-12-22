@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Services Version="3.00" BackoffDuration="PT24H" ordering="random" xmlns="urn:allservices-schema">
+  <Default Key="RebirthMusic" />
+  <Browse URL="https://kikerayo.github.io/rebirth7/music/index.html" />
+  <Service Type="1" Key="RebirthMusic" XMLURL="https://kikerayo.github.io/rebirth7/music/store.xml" ServiceDropDown="true" Featured="false" LRM="0" Pos="1">
+    <FriendlyName>Rebirth Music</FriendlyName>
+    <Image MenuURL="https://kikerayo.github.io/rebirth7/music/16.png" />
+  </Service>
+</Services>

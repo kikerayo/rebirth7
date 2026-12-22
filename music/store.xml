@@ -1,0 +1,10 @@
+<ServiceInfo Version="1.0" Key="RebirthMusic">
+  <FriendlyName>Rebirth Music</FriendlyName>
+  <Color MediaPlayer="#0063B0" />
+  <Image MenuURL="https://kikerayo.github.io/rebirth7/music/16.png" ServiceLargeURL="https://kikerayo.github.io/rebirth7/music/30.png" />
+  <ServiceTask1 URL="https://kikerayo.github.io/rebirth7/music/index.html">
+    <ButtonText>Rebirth Music</ButtonText>
+    <ButtonTip>Free music</ButtonTip>
+  </ServiceTask1>
+  <Navigate BaseURL="https://kikerayo.github.io/rebirth7/music/index.html" />
+</ServiceInfo>
